@@ -112,7 +112,7 @@
 - `npm run lint` — `PASS`。
 - `npm run build` — `PASS`，Workbox 预缓存 11 项资源。
 - `git diff --check` — `PASS`，仅报告 Windows 工作区的 LF/CRLF 转换提示。
-- 07 本地 Vitest 环境完整链路约 3817 ms，不能代替 iPad 性能结果。
+- 07 本地 Vitest 环境完整链路约 3993 ms，不能代替 iPad 性能结果。
 - 生成目录 `artifacts/phase2-regression/` 已加入 `.gitignore`，未作为源代码提交。
 
 ## 证据记录

@@ -22,14 +22,14 @@
 
 | 文件 | 修复前候选 | 修复后候选 | 修复后内部区域 | 修复后耗时 |
 |---|---:|---:|---:|---:|
-| 01_gap_ladder.png | 0 | 5 | 1 | 约 836 ms |
-| 02_closed_regions.png | 0 | 0 | 6 | 约 360 ms |
-| 03_internal_gaps_open_strokes.png | 0 | 1 | 1 | 约 603 ms |
-| 04_character_lineart.png | 4 | 2 | 23 | 约 3930 ms |
-| 05_alpha_lineart.png | 0 | 0 | 4 | 约 307 ms |
-| 06_white_background.png | 0 | 0 | 4 | 约 261 ms |
-| 07_4k_stress.png | 0 | 0 | 162 | 约 3817 ms |
-| 08_offset_alignment.png | 0 | 0 | 2 | 约 391 ms |
+| 01_gap_ladder.png | 0 | 5 | 1 | 约 875 ms |
+| 02_closed_regions.png | 0 | 0 | 6 | 约 341 ms |
+| 03_internal_gaps_open_strokes.png | 0 | 1 | 1 | 约 628 ms |
+| 04_character_lineart.png | 4 | 2 | 23 | 约 4116 ms |
+| 05_alpha_lineart.png | 0 | 0 | 4 | 约 308 ms |
+| 06_white_background.png | 0 | 0 | 4 | 约 348 ms |
+| 07_4k_stress.png | 0 | 0 | 162 | 约 3993 ms |
+| 08_offset_alignment.png | 0 | 0 | 2 | 约 382 ms |
 
 耗时来自本地 Vitest 环境，包含真实 PNG 解码和调试产物生成。不能作为 iPad 性能结论。
 
