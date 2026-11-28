@@ -116,15 +116,17 @@ describe('Phase 2.1 supplied PNG regression pipeline', () => {
 
       const mode = name === '06_white_background.png' ? 'white-background' : 'transparent';
       const obstacle = rgbaToObstacleMask(decoded.rgba, decoded.width, decoded.height, { mode });
+      const referenceStarted = performance.now();
       const referenceObstacle = referenceRgbaToObstacleMask(decoded.rgba, decoded.width, decoded.height, mode);
+      const reference = referenceLabelOpenRegions(referenceObstacle, decoded.width, decoded.height);
+      const internalRegions = reference.regions.filter((region) => !region.isBackground);
+      const referenceElapsedMs = performance.now() - referenceStarted;
       expect(obstacle).toEqual(referenceObstacle);
       if (name === '05_alpha_lineart.png') alphaFixtureObstacle = new Uint8Array(obstacle);
       if (name === '06_white_background.png') expect(obstacle).toEqual(alphaFixtureObstacle);
       const skeleton = skeletonize(obstacle, decoded.width, decoded.height);
       const candidates = detectGapCandidates(skeleton, obstacle, decoded.width, decoded.height, 96);
       const regions = labelOpenRegions(obstacle, decoded.width, decoded.height);
-      const reference = referenceLabelOpenRegions(referenceObstacle, decoded.width, decoded.height);
-      const internalRegions = reference.regions.filter((region) => !region.isBackground);
       const baseMaskResult = createBaseMask(obstacle, decoded.width, decoded.height);
       const firstInternal = regions.regions.find((region) => !region.isBackground);
       const fillResult = firstInternal
@@ -139,7 +141,7 @@ describe('Phase 2.1 supplied PNG regression pipeline', () => {
       const backgroundMask = backgroundMaskFromRegions(regions);
       const endpoints = endpointPoints(skeleton, decoded.width, decoded.height);
       const junctions = junctionPoints(skeleton, decoded.width, decoded.height);
-      const elapsedMs = performance.now() - started;
+      const elapsedMs = performance.now() - started - referenceElapsedMs;
       const stats = {
         fixture: name,
         sourceSha256: sha256File(resolve(fixtureDirectory, name)),
@@ -165,6 +167,7 @@ describe('Phase 2.1 supplied PNG regression pipeline', () => {
         baseMaskArea: countPixels(baseMaskResult.mask, 255),
         warnings: [...baseMaskResult.warnings, ...fillResult.warnings],
         elapsedMs,
+        referenceElapsedMs,
         virtualClosureInternalRegionCount: virtualInternalRegionCount,
         closureSuccess: candidates.length > 0 && virtualInternalRegionCount > internalRegions.length,
         gapMetrics: { precision: null, recall: null, f1: null, note: '候选坐标和误报需要人工审阅。' },

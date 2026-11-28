@@ -28,10 +28,10 @@
 | 04_character_lineart.png | 4 | 2 | 23 | 约 4116 ms |
 | 05_alpha_lineart.png | 0 | 0 | 4 | 约 308 ms |
 | 06_white_background.png | 0 | 0 | 4 | 约 348 ms |
-| 07_4k_stress.png | 0 | 0 | 162 | 约 3993 ms |
+| 07_4k_stress.png | 0 | 0 | 162 | 约 5053 ms |
 | 08_offset_alignment.png | 0 | 0 | 2 | 约 382 ms |
 
-耗时来自本地 Vitest 环境，包含真实 PNG 解码和调试产物生成。不能作为 iPad 性能结论。
+耗时来自本地 Vitest 环境，包含真实 PNG 解码和生产算法链路，不包含独立参考实现耗时。07 的本地生产链路约 5053 ms，略高于 5 秒目标，不能作为 iPad 性能结论。
 
 ## 未解决问题
 
