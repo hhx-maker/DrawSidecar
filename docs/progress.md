@@ -72,6 +72,49 @@
 - `npm run build` — `PASS`，Phase 2 Worker 已进入构建产物。
 - `npm run test:e2e` — `PASS`，Chromium/WebKit 共 10 个测试通过，包含 Phase 2 面板和 Worker 缺口分析。
 
+## Phase 2.1 — Algorithm Validation & Robustness Improvement
+
+### PASS
+
+- [x] 在 `tests/fixtures/phase2/` 放置用户提供的八张 PNG、README 和 `ground_truth.json`。
+- [x] 使用独立四连通参考实现核对 02、07、08 的内部区域数，结果为 6、162、2。
+- [x] 建立真实 PNG 解码到预处理、骨架、缺口、虚拟闭合、区域、填色和底色的回归链路。
+- [x] 01 梯度缺口在最大候选距离 96 px 下产生 5 个候选。
+- [x] 03 中心缺口保留 1 个候选，方向不一致的开放弧线配对被过滤。
+- [x] 增加端点到线段候选和闭合后开放区域连通分量检查。
+- [x] 增加端点、交叉点、骨架、Region ID、Mask 和填色层调试产物。
+- [x] 候选接受改为显式选择，未选择时接受按钮禁用。
+- [x] 增加不同尺寸、平移矩形和不同缺口宽度的泛化测试。
+- [x] 修复版本化 Workbox 缓存键和导航入口检查，生产构建断网重载测试通过。
+
+### IN_PROGRESS
+
+- [ ] 根据人工标注计算复杂线稿的候选 Precision、Recall、F1 和 Mask IoU。
+- [ ] 完成生产构建离线重新加载后的 Phase 2 全链路浏览器验收。
+
+### MANUAL_PENDING
+
+- [ ] iPad Safari 和主屏幕 PWA 的 Phase 2 触控、内存及离线冷启动。
+- [ ] Procreate 中透明 PNG、填色层、整体底色和虚拟闭合后的实际图层对齐。
+- [ ] 04 人物线稿候选接受/拒绝和整体底色质量。
+- [ ] 05/06 不同 Alpha 与抗锯齿阈值的视觉比较。
+- [ ] 07 在真实设备上的 4K 内存峰值与取消行为。
+
+2026-11-29 Phase 2.1 当前本地证据：
+
+- `npm run test -- tests/integration/phase2-real-png.test.ts` — `PASS`，8 张真实 PNG、2 个确定性区域断言通过，生成调试产物。
+- `npm run test -- tests/integration/phase2-generalization.test.ts` — `PASS`，平移、尺寸和缺口宽度泛化测试通过。
+- `npm run test -- tests/unit/gapDetection.test.ts` — `PASS`，端点配对和端点到线段测试通过。
+- `npm run test:e2e -- tests/e2e/phase0.spec.ts` — `PASS`，Chromium/WebKit 共 12 项通过，包含生产预缓存断网重载。
+- `npm run test` — `PASS`，22 个测试文件、31 个测试通过。
+- `npm run test:e2e` — `PASS`，Chromium/WebKit 共 14 项通过。
+- `npm run typecheck` — `PASS`。
+- `npm run lint` — `PASS`。
+- `npm run build` — `PASS`，Workbox 预缓存 11 项资源。
+- `git diff --check` — `PASS`，仅报告 Windows 工作区的 LF/CRLF 转换提示。
+- 07 本地 Vitest 环境完整链路约 3817 ms，不能代替 iPad 性能结果。
+- 生成目录 `artifacts/phase2-regression/` 已加入 `.gitignore`，未作为源代码提交。
+
 ## 证据记录
 
 2026-11-28 Phase 1 本地证据：

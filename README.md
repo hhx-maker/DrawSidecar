@@ -1,6 +1,6 @@
 # DrawSidecar
 
-DrawSidecar 是面向 iPad 数字画师的离线优先绘画辅助侧车。Phase 0 只提供 PNG 文件交换、预览、原始文件保真导出和剪贴板增强入口，暂不提供线稿分析或图像编辑。
+DrawSidecar 是面向 iPad 数字画师的离线优先绘画辅助侧车。当前代码位于 Phase 2.1 算法验证阶段，包含 PNG 文件交换、预览、原始文件保真导出、缺口候选、虚拟闭合、几何区域、独立填色层和整体底色 Mask。
 
 ## Windows 本地运行
 
@@ -34,7 +34,18 @@ npm run test:e2e
 
 Phase 1 开始使用浏览器 IndexedDB 保存最近项目的源 PNG 字节、元数据和 SHA-256。关闭页面后重新打开会尝试恢复最近项目。清除浏览器站点数据后需要重新导入。用户图像不会上传、写入 URL 或发送遥测。
 
-Phase 1 的撤销/重做只覆盖导入、清空和项目源状态切换，不代表像素级编辑历史。Mask 目前只有非破坏性显示基础，没有生成算法。
+Phase 1 的撤销/重做只覆盖导入、清空和项目源状态切换，不代表像素级编辑历史。Phase 2 派生 Mask 和填色层独立于原始 PNG，原图不会被覆盖。缺口候选需要用户先点选，再主动接受虚拟闭合。
+
+## Phase 2.1 回归测试
+
+用户提供的八张 PNG 位于 `tests/fixtures/phase2/`。运行真实 PNG 回归和泛化测试。
+
+```powershell
+npm run test -- tests/integration/phase2-real-png.test.ts
+npm run test -- tests/integration/phase2-generalization.test.ts
+```
+
+中间图像和统计会写入 `artifacts/phase2-regression/`，该目录不会提交。02、07、08 的独立区域参考数分别是 6、162、2。复杂人物线稿、Alpha 阈值视觉质量、iPad 和 Procreate 对齐仍需人工验收。
 
 “离线就绪”表示 Service Worker 已控制当前页面且当前版本必需资源已在 Cache Storage 中。网络在线不等于离线就绪。首次安装和版本更新需要网络，缓存完成后才适合断网使用。
 
@@ -53,6 +64,6 @@ Remove-Item Env:VITE_BASE_PATH
 ## 已知限制
 
 - 没有完整项目管理界面、备份恢复或图像编辑。
-- 线稿缺口检测、区域分析、智能选区和填色仍未实现。
+- 缺口候选、区域分析、智能选区和填色已经接入 Phase 2 Worker，但复杂线稿的精确率和召回率仍需人工标注验证。
 - Clipboard API 和 Web Share 的支持取决于浏览器、HTTPS 和用户权限。
 - 没有 iPad 真机或 Procreate 私有接口验证。相关项目见 `docs/ipad_test.md`，目前均按实际证据标记。

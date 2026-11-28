@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "source": "DrawSidecar_Phase2_Test_Pack/README.txt plus independent pixel inspection",
+  "fixtures": {
+    "01_gap_ladder.png": {
+      "width": 1024,
+      "height": 1024,
+      "format": "RGBA PNG",
+      "nominalGapWidthsPx": [0, 4, 12, 24, 48, 80],
+      "expectedInternalRegions": null,
+      "backgroundDefinition": "four-connected open pixels reachable from the canvas edge",
+      "seedCoordinates": [{"x": 494, "y": 120}, {"x": 504, "y": 120}, {"x": 800, "y": 120}, {"x": 818, "y": 120}, {"x": 174, "y": 560}, {"x": 204, "y": 560}, {"x": 472, "y": 560}, {"x": 526, "y": 560}, {"x": 766, "y": 560}, {"x": 852, "y": 560}],
+      "expectedSelection": "one interior region after a confirmed gap closure",
+      "expectedFill": "fill must remain inside the confirmed closed region",
+      "expectedBaseMask": "foreground enclosed by the confirmed virtual boundary",
+      "allowedError": { "gapWidthPx": 1, "coordinatePx": 2 },
+      "manualReview": ["candidate precision and recall for each ladder gap"]
+    },
+    "02_closed_regions.png": {
+      "width": 1024,
+      "height": 1024,
+      "format": "RGBA PNG",
+      "expectedInternalRegions": 6,
+      "backgroundDefinition": "four-connected open pixels reachable from the canvas edge",
+      "seedCoordinates": [{"x": 496, "y": 496}, {"x": 893, "y": 496}, {"x": 367, "y": 379}, {"x": 496, "y": 893}, {"x": 893, "y": 893}, {"x": 793, "y": 793}],
+      "expectedSelection": "each of six interior regions selectable independently",
+      "expectedFill": "no fill crosses the six closed boundaries",
+      "expectedBaseMask": "interior regions remain foreground while external background remains transparent",
+      "allowedError": { "regionCount": 0, "maskIoU": 0.02 },
+      "manualReview": []
+    },
+    "03_internal_gaps_open_strokes.png": {
+      "width": 1024,
+      "height": 1024,
+      "format": "RGBA PNG",
+      "nominalGapWidthsPx": [19],
+      "expectedInternalRegions": null,
+      "backgroundDefinition": "four-connected open pixels reachable from the canvas edge",
+      "seedCoordinates": [{"x": 482, "y": 510}, {"x": 508, "y": 510}],
+      "expectedSelection": "manual review of the central gap and nearby open arcs",
+      "expectedFill": "no fill leakage from rejected open-stroke candidates",
+      "expectedBaseMask": "manual review",
+      "allowedError": { "coordinatePx": 3 },
+      "manualReview": ["five intentionally open arcs", "endpoint-to-segment candidate"]
+    },
+    "04_character_lineart.png": {
+      "width": 1536,
+      "height": 2048,
+      "format": "RGBA PNG",
+      "expectedInternalRegions": null,
+      "backgroundDefinition": "manual review for complex character lineart",
+      "seedCoordinates": [{"x": 429, "y": 769}, {"x": 992, "y": 1047}, {"x": 400, "y": 714}, {"x": 420, "y": 774}, {"x": 419, "y": 783}, {"x": 572, "y": 812}, {"x": 970, "y": 812}, {"x": 575, "y": 869}, {"x": 958, "y": 869}, {"x": 546, "y": 821}],
+      "expectedSelection": "manual review",
+      "expectedFill": "manual review",
+      "expectedBaseMask": "manual review",
+      "allowedError": {},
+      "manualReview": ["no semantic labels", "open hair contours", "candidate accept/reject behavior"]
+    },
+    "05_alpha_lineart.png": {
+      "width": 1024,
+      "height": 1024,
+      "format": "RGBA PNG",
+      "expectedInternalRegions": null,
+      "backgroundDefinition": "transparent pixels and pixels below the tested alpha threshold are open background",
+      "seedCoordinates": [{"x": 260, "y": 774}, {"x": 760, "y": 774}, {"x": 385, "y": 518}, {"x": 750, "y": 518}],
+      "expectedSelection": "compare alpha thresholds 16, 120, 180, and 255",
+      "expectedFill": "transparent hidden RGB must not create fill obstacles",
+      "expectedBaseMask": "manual review",
+      "allowedError": { "thresholdComparability": "qualitative" },
+      "manualReview": ["threshold-dependent anti-aliased boundaries"]
+    },
+    "06_white_background.png": {
+      "width": 1024,
+      "height": 1024,
+      "format": "RGBA PNG",
+      "expectedInternalRegions": null,
+      "backgroundDefinition": "white pixels are open background under white-background preprocessing",
+      "seedCoordinates": [{"x": 260, "y": 774}, {"x": 760, "y": 774}, {"x": 385, "y": 518}, {"x": 750, "y": 518}],
+      "expectedSelection": "compare with 05 at comparable line threshold",
+      "expectedFill": "fill must stay within detected closed geometry",
+      "expectedBaseMask": "manual review",
+      "allowedError": { "thresholdComparability": "qualitative" },
+      "manualReview": ["anti-aliased white-background line extraction"]
+    },
+    "07_4k_stress.png": {
+      "width": 4096,
+      "height": 4096,
+      "format": "RGBA PNG",
+      "expectedInternalRegions": 162,
+      "backgroundDefinition": "four-connected open pixels reachable from the canvas edge",
+      "seedCoordinates": [{"x": 464, "y": 470}, {"x": 894, "y": 470}, {"x": 1324, "y": 470}, {"x": 1754, "y": 470}, {"x": 2184, "y": 470}, {"x": 2614, "y": 470}, {"x": 3044, "y": 470}, {"x": 3474, "y": 470}, {"x": 3904, "y": 470}, {"x": 369, "y": 380}],
+      "expectedSelection": "representative points for all 162 internal regions",
+      "expectedFill": "selected fills preserve 4096x4096 dimensions",
+      "expectedBaseMask": "all enclosed interiors represented without memory failure",
+      "allowedError": { "regionCount": 0, "outputDimensions": 0 },
+      "manualReview": ["device memory and wall-clock time"]
+    },
+    "08_offset_alignment.png": {
+      "width": 1600,
+      "height": 1024,
+      "format": "RGBA PNG",
+      "expectedInternalRegions": 2,
+      "backgroundDefinition": "four-connected open pixels reachable from the canvas edge",
+      "seedCoordinates": [{"x": 644, "y": 724}, {"x": 471, "y": 536}],
+      "expectedSelection": "two off-center interior regions",
+      "expectedFill": "fill and export retain original offset and canvas dimensions",
+      "expectedBaseMask": "manual review of off-center content",
+      "allowedError": { "regionCount": 0, "coordinatePx": 1, "outputDimensions": 0 },
+      "manualReview": ["Procreate insertion position"]
+    }
+  }
+}

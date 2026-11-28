@@ -22,6 +22,7 @@
   "devDependencies": {
     "@playwright/test": "latest",
     "@types/node": "latest",
+    "@types/pngjs": "^6.0.5",
     "@types/react": "latest",
     "@types/react-dom": "latest",
     "@typescript-eslint/eslint-plugin": "latest",
@@ -30,6 +31,7 @@
     "eslint-plugin-react-hooks": "latest",
     "fake-indexeddb": "^6.2.8",
     "jsdom": "latest",
+    "pngjs": "^7.0.0",
     "typescript": "latest",
     "vitest": "latest"
   }

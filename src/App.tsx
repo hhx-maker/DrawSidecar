@@ -45,6 +45,7 @@ export default function App() {
   const skeletonRef = useRef<Uint8Array | null>(null);
   const regionMapRef = useRef<{ labels: Int32Array; regions: RegionInfo[]; width: number; height: number } | null>(null);
   const [phase2Candidates, setPhase2Candidates] = useState<GapCandidate[]>([]);
+  const [selectedCandidateId, setSelectedCandidateId] = useState<string | null>(null);
   const [phase2Regions, setPhase2Regions] = useState<RegionInfo[]>([]);
   const [phase2Busy, setPhase2Busy] = useState(false);
   const [phase2Notice, setPhase2Notice] = useState<string | null>(null);
@@ -102,18 +103,18 @@ export default function App() {
       const obstacle = new Uint8Array(prepared.mask);
       const thin = await runPhase2Task<{ skeleton: ArrayBuffer }>('skeletonize', { mask: obstacle.buffer, width, height });
       const skeleton = new Uint8Array(thin.skeleton);
-      const detected = await runPhase2Task<{ candidates: GapCandidate[] }>('detect-gaps', { skeleton: skeleton.buffer, obstacle: obstacle.buffer, width, height, maxDistance: 24 });
-      obstacleRef.current = obstacle; skeletonRef.current = skeleton; setPhase2Candidates(detected.candidates); setPhase2Notice(`已找到 ${detected.candidates.length} 个待确认候选。`);
+      const detected = await runPhase2Task<{ candidates: GapCandidate[] }>('detect-gaps', { skeleton: skeleton.buffer, obstacle: obstacle.buffer, width, height, maxDistance: 96 });
+      obstacleRef.current = obstacle; skeletonRef.current = skeleton; setSelectedCandidateId(null); setPhase2Candidates(detected.candidates); setPhase2Notice(`已找到 ${detected.candidates.length} 个待确认候选，请先选择候选。`);
     } catch (caught) { setPhase2Notice(caught instanceof Error ? caught.message : '缺口分析失败。'); }
     finally { setPhase2Busy(false); }
   }, [readPreviewPixels, runPhase2Task, source]);
 
   const acceptClosure = () => {
-    const obstacle = obstacleRef.current; const candidate = phase2Candidates[0];
+    const obstacle = obstacleRef.current; const candidate = phase2Candidates.find((item) => item.id === selectedCandidateId);
     if (!obstacle || !candidate || !source) return;
     obstacleRef.current = applyVirtualClosure(obstacle, source.metadata.width, source.metadata.height, candidate);
-    setPhase2Candidates((items) => items.map((item, index) => index === 0 ? { ...item, status: 'accepted' } : item));
-    setPhase2Notice('已接受首个候选的虚拟闭合，原始线稿未修改。');
+    setPhase2Candidates((items) => items.map((item) => item.id === candidate.id ? { ...item, status: 'accepted' } : item));
+    setPhase2Notice(`已接受候选 ${candidate.id} 的虚拟闭合，原始线稿未修改。`);
   };
 
   const recomputeRegions = useCallback(async () => {
@@ -317,7 +318,7 @@ export default function App() {
         <section className="canvas-column" aria-label="Canvas 预览">
           <CanvasPreview preview={preview} width={source.metadata.width} height={source.metadata.height} />
           {notice && <p className="notice" role="status">{notice}</p>}
-          <Phase2Panel candidates={phase2Candidates} regions={phase2Regions} busy={phase2Busy} notice={phase2Notice} onAnalyze={analyzeGaps} onAcceptClosure={acceptClosure} onRegions={recomputeRegions} onFill={fillRegion} onBaseMask={generateBaseMask} selectedRegionId={selectedRegionId} onSelectRegion={setSelectedRegionId} onExportFill={exportFill} hasDerivedFill={hasDerivedFill} />
+          <Phase2Panel candidates={phase2Candidates} regions={phase2Regions} busy={phase2Busy} notice={phase2Notice} onAnalyze={analyzeGaps} onAcceptClosure={acceptClosure} selectedCandidateId={selectedCandidateId} onSelectCandidate={setSelectedCandidateId} onRegions={recomputeRegions} onFill={fillRegion} onBaseMask={generateBaseMask} selectedRegionId={selectedRegionId} onSelectRegion={setSelectedRegionId} onExportFill={exportFill} hasDerivedFill={hasDerivedFill} />
         </section>
         <StatusPanel fileName={source.fileName} metadata={source.metadata} sha256={source.sha256} offline={offline} error={error} />
       </div>

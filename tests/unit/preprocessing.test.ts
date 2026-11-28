@@ -11,4 +11,14 @@ describe('rgbaToObstacleMask', () => {
     const rgba = new Uint8ClampedArray([0, 0, 0, 255, 255, 255, 255, 255]);
     expect([...rgbaToObstacleMask(rgba, 2, 1, { mode: 'white-background' })]).toEqual([1, 0]);
   });
+
+  it('respects explicit alpha thresholds for semi-transparent strokes', () => {
+    const rgba = new Uint8ClampedArray([
+      0, 0, 0, 119,
+      0, 0, 0, 120,
+      0, 0, 0, 180,
+      0, 0, 0, 255
+    ]);
+    expect([...rgbaToObstacleMask(rgba, 4, 1, { mode: 'transparent', alphaThreshold: 120 })]).toEqual([0, 1, 1, 1]);
+  });
 });

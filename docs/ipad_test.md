@@ -28,6 +28,17 @@
 - [ ] `MANUAL_PENDING` 使用触控点击撤销/重做，确认源图尺寸、Alpha 和像素坐标保持一致。
 - [ ] `MANUAL_PENDING` 在存在 Mask 叠加时检查显示坐标与源图一致，确认原始线稿没有被覆盖。
 
+## Phase 2.1 检查
+
+- [ ] `MANUAL_PENDING` 导入 01_gap_ladder.png，确认候选列表可逐个点选，未点选时“接受虚拟闭合”保持禁用。
+- [ ] `MANUAL_PENDING` 接受一个候选后重算区域，确认原始线稿视觉和原始 PNG 导出不变。
+- [ ] `MANUAL_PENDING` 导入 02_closed_regions.png，逐个点击六个内部区域并导出独立填色层。
+- [ ] `MANUAL_PENDING` 导入 03_internal_gaps_open_strokes.png，记录中心缺口、开放弧线误报和端点到线段候选。
+- [ ] `MANUAL_PENDING` 导入 05_alpha_lineart.png 与 06_white_background.png，比较透明模式和白底模式的线条结构。
+- [ ] `MANUAL_PENDING` 导入 07_4k_stress.png，记录 162 个内部区域、耗时、内存压力和取消行为。
+- [ ] `MANUAL_PENDING` 导入 08_offset_alignment.png，确认 1600×1024 尺寸、透明边界和偏心坐标不变。
+- [ ] `MANUAL_PENDING` 在 Procreate 中实际检查虚拟闭合后的填色层是否居中、裁切或偏移，并记录实际行为。
+
 ## 执行步骤
 
 1. 在 Windows 上运行 `npm run build`，使用已授权的 HTTPS 静态托管或本地 HTTPS 服务器访问。

@@ -29,7 +29,7 @@ Vite 构建产物由 `vite-plugin-pwa` 生成 Workbox 预缓存。界面分别�
 
 IndexedDB 保存项目元数据、源 PNG 字节缓冲、文件名、尺寸、Alpha 信息和 SHA-256。保存时不写入 ImageBitmap、Canvas 或 React 状态对象。恢复时从字节缓冲重建 Blob，再走同一套 PNG 校验和解码流程。源 Blob 仍保持不可变，未修改导出继续直接复用它。
 
-`WorkerClient` 使用 `jobId`、`revision` 和 `toolId` 区分任务，当前只注册 `ping` 基础任务。旧结果、取消任务和未知工具不会污染当前状态。后续视觉算法接入前仍需为每项工具增加参数校验、取消和结果测试。
+`WorkerClient` 使用 `jobId`、`revision` 和 `toolId` 区分任务。Phase 2 Worker 当前提供预处理、骨架化、缺口候选、区域、填色和整体底色任务。旧结果、取消任务和未知工具不会污染当前状态。4K 回归使用 TypedArray，UI 不把全尺寸像素数组放入 React 状态。
 
 Canvas 坐标映射使用 contain-fit 变换，记录缩放、留白偏移和原图坐标转换。Mask 显示使用独立透明 Canvas 叠加层，Mask 值为 `Uint8Array`，0 表示透明，255 表示完全选中，源图像不会被修改。
 
@@ -37,4 +37,4 @@ Canvas 坐标映射使用 contain-fit 变换，记录缩放、留白偏移和原
 
 Phase 0 没有 IndexedDB、Worker RPC 或 Undo/Redo。Phase 1 已建立项目元数据、本地保存、基础 Worker RPC、工具注册、坐标映射、Mask 显示和源状态撤销/重做。Phase 2 才进入缺口检测、骨架化、区域分析和填色。
 
-Phase 2 已将预处理、骨架化、缺口候选、虚拟闭合、区域标记、智能填色和整体底色任务接入独立 Worker。用户确认动作才会生成虚拟边界或派生层，原始源 Blob 始终不变。
+Phase 2 已将预处理、骨架化、缺口候选、虚拟闭合、区域标记、智能填色和整体底色任务接入独立 Worker。用户确认动作才会生成虚拟边界或派生层，原始源 Blob 始终不变。Phase 2.1 在测试侧增加独立 PNG 参考区域、真实文件回归、调试中间产物和闭合拓扑检查。候选列表必须显式选择后才能接受，端点到线段候选使用局部骨架网格。

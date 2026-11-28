@@ -15,7 +15,8 @@ function requiredResourceUrls(): string[] {
   const currentUrl = new URL(location.href);
   currentUrl.search = '';
   currentUrl.hash = '';
-  const urls = new Set<string>([currentUrl.href]);
+  const urls = new Set<string>();
+  urls.add(new URL('index.html', currentUrl).href);
   document.querySelectorAll<HTMLElement>('script[src],link[href]').forEach((element) => {
     const value = element instanceof HTMLScriptElement ? element.src : (element as HTMLLinkElement).href;
     if (value) urls.add(value);
@@ -32,7 +33,7 @@ export async function getOfflineReadiness(): Promise<OfflineReadiness> {
     const matches = await Promise.all(urls.map(async (url) => {
       for (const cacheName of cacheNames) {
         const cache = await caches.open(cacheName);
-        if (await cache.match(url)) return true;
+        if (await cache.match(url, { ignoreSearch: true })) return true;
       }
       return false;
     }));

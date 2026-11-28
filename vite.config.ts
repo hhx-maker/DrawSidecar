@@ -25,7 +25,7 @@ export default defineConfig(({ mode }) => {
           icons: [{ src: 'icons/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' }]
         },
         workbox: {
-          globPatterns: ['**/*.{js,css,html,svg,ico,png,woff2}'],
+          globPatterns: ['**/*.{js,css,html,svg,ico,png,woff2,webmanifest}'],
           navigateFallback: 'index.html',
           cleanupOutdatedCaches: false
         }

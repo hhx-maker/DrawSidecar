@@ -50,6 +50,8 @@ button:disabled { cursor: not-allowed; opacity: .45; }
 .phase2-actions button { min-height: 40px; padding: 8px 10px; color: #1f2933; background: #fffdf9; border: 1px solid #b9b0a4; border-radius: 8px; cursor: pointer; }
 .phase2-actions button:disabled { cursor: not-allowed; opacity: .45; }
 .phase2-summary, .phase2-candidate, .phase2-note, .phase2-notice { margin: 8px 0 0; font-size: .78rem; line-height: 1.45; }
+.phase2-candidate { display: block; width: 100%; padding: 6px 8px; text-align: left; color: #52606d; background: #fffdf9; border: 1px solid #c9c1b7; border-radius: 7px; cursor: pointer; }
+.phase2-candidate.selected { color: #fffdf9; background: #1f2933; border-color: #1f2933; }
 .phase2-notice { color: #526b55; }
 .phase2-note { color: #8a918f; }
 .phase2-region { margin: 8px 6px 0 0; padding: 6px 8px; color: #52606d; background: #fffdf9; border: 1px solid #c9c1b7; border-radius: 7px; cursor: pointer; font-size: .76rem; }
