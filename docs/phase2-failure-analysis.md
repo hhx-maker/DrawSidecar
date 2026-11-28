@@ -2,7 +2,7 @@
 
 ## 复现范围
 
-本轮使用 `tests/fixtures/phase2/` 中用户提供的八张 RGBA PNG 和随附 README。回归测试直接用 `pngjs` 解码文件，再依次执行预处理、骨架化、缺口检测、虚拟闭合、区域标记、选区、填色和整体底色。独立区域参考实现位于 `tests/reference/referenceComponents.ts`，没有调用生产区域引擎。
+本轮使用 `tests/fixtures/phase2/` 中用户提供的八张 RGBA PNG 和随附 README。回归测试直接用 `pngjs` 解码文件，再依次执行预处理、骨架化、缺口检测、虚拟闭合、区域标记、选区、填色和整体底色。独立 RGBA 参考预处理位于 `tests/reference/referencePreprocessing.ts`，独立区域参考实现位于 `tests/reference/referenceComponents.ts`，两者都没有调用生产图像引擎。
 
 初始基线在修复前运行于 `fix/phase2-regression-validation` 分支。01 和 03 的候选数均为 0，02、07、08 的内部区域数分别为 6、162、2。初始基线没有修改 PNG 或输出文件。
 

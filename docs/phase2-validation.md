@@ -16,7 +16,7 @@ PNG 解码
   -> 整体底色 Mask
 ```
 
-测试入口是 `tests/integration/phase2-real-png.test.ts`。它生成 `artifacts/phase2-regression/` 下的 PNG 中间结果和 JSON 统计。生成目录已加入 `.gitignore`。
+测试入口是 `tests/integration/phase2-real-png.test.ts`。它使用 `tests/reference/referencePreprocessing.ts` 和 `tests/reference/referenceComponents.ts` 独立计算参考障碍图和四连通区域，再与生产结果逐项核对。测试会生成 `artifacts/phase2-regression/` 下的 PNG 中间结果和 JSON 统计。生成目录已加入 `.gitignore`。
 
 ## 量化结果
 
